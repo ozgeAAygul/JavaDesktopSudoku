@@ -23,6 +23,11 @@ public class GameLogic {
             boolean[] seen = new boolean[10];
 
             for (int value : row) {
+
+                if(value < 0 || value > 9){
+                    return true;
+                }
+
                 if (value == 0) {
                     continue;
                 }

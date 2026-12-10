@@ -2,8 +2,11 @@ package com.wiseassblog.sudoku.problemdomain;
 
 import com.wiseassblog.sudoku.constants.GameState;
 import com.wiseassblog.sudoku.computationlogic.SudokuUtilities;
+import java.io.Serializable;
 
-public class SudokuGame {
+public class SudokuGame implements Serializable {
+    //İlk sürüm kimliğimiz
+    private static final long serialVersionUID = 1L;
 
     // bu değer sınıfa ait --> static
     // bu değer sabit --> final
@@ -20,7 +23,11 @@ public class SudokuGame {
 
     public SudokuGame(GameState gameState, int[][] gridState) {
         this.gameState = gameState;
-        this.gridState = gridState;
+        this.gridState = SudokuUtilities.copyToNewArray(gridState);
+    }
+
+    public GameState getGameState() {
+        return gameState;
     }
 
     // Kopya oluşturuyoruz ki dışarıdaki diziyi değiştirince oyunun tahtası da değişmesin.
